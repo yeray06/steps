@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steps · Un paso más cerca</title>
+<meta name="description" content="Steps: moda sostenible, segunda mano revisada y recogida de ropa usada. Proyecto de empresa del ciclo DAM del IES Infanta Elena.">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23d8f0e2'/><path d='M50 22a8 8 0 1 1 8 8c-4 0-8 3-8 7v3L20 62c-4 3-2 8 3 8h54c5 0 7-5 3-8L50 40' fill='none' stroke='%230f3d2e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 72c-10-6-8-20 12-24 2 14-4 22-12 24z' fill='%236cb33f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0f3d2e; --dark2:#0a2a20; --leaf:#6cb33f; --leaf2:#8fd15f;
+  --mint:#d8f0e2; --mint2:#eef8f1; --cream:#f7f5ef; --ink:#13241d; --muted:#4f6b5f;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;color:var(--dark)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1150px;margin:0 auto;padding:0 22px}
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--leaf);border-radius:2px}
+h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:14px 0 18px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:640px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+nav.scrolled{background:rgba(247,245,239,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,61,46,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2em;color:var(--dark);font-size:1.05rem}
+.brand svg{width:38px;height:38px}
+.navlinks{display:flex;gap:28px;font-size:.92rem;font-weight:500;color:var(--dark)}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--leaf);transition:.3s}
+.navlinks a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.3s;cursor:pointer;border:0}
+.btn-leaf{background:var(--leaf);color:#fff;box-shadow:0 10px 30px -10px rgba(108,179,63,.7)}
+.btn-leaf:hover{transform:translateY(-3px);background:#5ea133}
+.btn-ghost{border:1.5px solid currentColor;color:var(--dark)}
+.btn-ghost:hover{background:var(--dark);color:#fff}
+@media(max-width:820px){.navlinks{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;background:
+ radial-gradient(1000px 600px at 85% 20%,#cdebd8 0%,transparent 60%),
+ radial-gradient(700px 500px at 5% 90%,#e3f3e8 0%,transparent 60%),var(--cream);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--leaf)}
+.hero .lead{margin:24px 0 36px;font-size:1.2rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #cfe5d6;color:var(--dark)}
+.logo-stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.logo-card{width:78%;aspect-ratio:1;border-radius:40px;background:var(--mint);display:grid;place-items:center;box-shadow:0 40px 80px -30px rgba(15,61,46,.35);animation:float 6s ease-in-out infinite}
+.logo-card svg{width:68%}
+.hanger{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.2s .3s ease forwards}
+.leafpath{transform-origin:50% 80%;transform:scale(0) rotate(-40deg);animation:grow 1s 2s cubic-bezier(.3,1.6,.5,1) forwards}
+.ring{position:absolute;inset:0;border:1.5px dashed #9fd3b0;border-radius:50%;animation:spin 40s linear infinite}
+.ring.r2{inset:9%;border-style:solid;border-color:rgba(108,179,63,.18);animation-duration:60s;animation-direction:reverse}
+.orbit-dot{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{to{transform:scale(1) rotate(0)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.logo-stage{max-width:360px;margin:0 auto;order:-1}}
+
+/* falling leaves */
+.leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.leaves span{position:absolute;top:-40px;width:18px;height:18px;background:var(--leaf);border-radius:0 100% 0 100%;opacity:.55;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(120px,110vh) rotate(540deg)}}
+
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--dark);border-radius:20px;opacity:.5}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--dark);border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+@media(max-width:900px){.scroll-hint{display:none}nav .btn{font-size:.8rem;padding:9px 14px!important}}
+
+/* MARQUEE */
+.marquee{background:var(--dark);color:var(--mint);padding:20px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:Fraunces,serif;font-size:1.5rem}
+.marquee b{color:var(--leaf2);margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* PROBLEM / STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.stat{background:#fff;border-radius:var(--r);padding:30px 24px;border:1px solid #e1eee5;transition:.35s}
+.stat:hover{transform:translateY(-6px);box-shadow:0 24px 50px -25px rgba(15,61,46,.3)}
+.stat .n{font-family:Fraunces,serif;font-size:3rem;color:var(--dark);font-weight:700}
+.stat .n small{font-size:1.4rem;color:var(--leaf)}
+.stat p{color:var(--muted);font-size:.93rem}
+.stat .src{display:block;margin-top:10px;font-size:.72rem;color:#8aa196}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+
+/* LINES */
+.dark{background:var(--dark);color:#d6eadf}
+.dark h2,.dark h3{color:#fff}
+.dark .lead{color:#a9c8b8}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.line{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:30px 26px;transition:.4s;position:relative;overflow:hidden}
+.line::before{content:"";position:absolute;inset:auto -40% -60% auto;width:200px;height:200px;background:radial-gradient(circle,rgba(108,179,63,.35),transparent 70%);opacity:0;transition:.4s}
+.line:hover{transform:translateY(-6px);border-color:var(--leaf)}
+.line:hover::before{opacity:1}
+.line .ic{width:52px;height:52px;border-radius:14px;background:rgba(108,179,63,.16);display:grid;place-items:center;margin-bottom:20px}
+.line .ic svg{width:28px;height:28px;stroke:var(--leaf2)}
+.line h3{font-size:1.35rem;margin-bottom:8px}
+.line p{font-size:.93rem;color:#a9c8b8}
+@media(max-width:960px){.lines{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.lines{grid-template-columns:1fr}}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.prod{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #e1eee5;transition:.4s}
+.prod:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 30px 60px -30px rgba(15,61,46,.4)}
+.prod .img{background:var(--mint2);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.prod .img svg{width:62%;transition:.5s}
+.prod:hover .img svg{transform:scale(1.07) translateY(-4px)}
+.tag{position:absolute;top:14px;left:14px;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1.5px solid var(--leaf);color:var(--leaf);background:#fff}
+.prod .body{padding:20px 22px 24px}
+.prod h3{font-family:Inter;font-size:1.02rem;font-weight:700}
+.prod .meta{font-size:.85rem;color:var(--muted)}
+.prod .price{margin-top:10px;font-weight:700;color:var(--leaf);font-size:1.15rem}
+@media(max-width:960px){.products{grid-template-columns:1fr 1fr}}
+
+/* STEPS / RECOGIDA */
+.recogida{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.timeline{position:relative;margin-top:10px}
+.timeline::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:#cfe5d6}
+.timeline .fill{position:absolute;left:23px;top:10px;width:2px;height:0;background:var(--leaf);transition:height 1.6s ease}
+.timeline.in .fill{height:calc(100% - 20px)}
+.tstep{display:flex;gap:22px;padding:18px 0;position:relative}
+.tstep .num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1;box-shadow:0 0 0 6px var(--cream)}
+.tstep h3{font-family:Inter;font-size:1.05rem;font-weight:700;margin-bottom:2px}
+.tstep p{color:var(--muted);font-size:.94rem}
+.phone{width:290px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 50px 90px -40px rgba(15,61,46,.6);animation:float 7s ease-in-out infinite}
+.screen{background:#fff;border-radius:32px;overflow:hidden}
+.screen .top{background:var(--dark);color:#fff;padding:30px 22px 22px}
+.screen .top b{font-size:1.1rem}
+.screen .top small{display:block;color:#a9c8b8;font-size:.78rem}
+.pts{margin:-14px 16px 0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);position:relative}
+.pts small{color:var(--muted);font-size:.72rem}
+.pts .big{font-family:Fraunces,serif;font-size:2rem;color:var(--leaf);font-weight:700}
+.pts .big span{font-family:Inter;font-size:.78rem;color:var(--muted);font-weight:500}
+.mini{padding:16px 18px 22px}
+.mini div{display:flex;gap:10px;align-items:center;font-size:.78rem;padding:7px 0;color:#333}
+.mini i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--leaf);color:#fff;font-style:normal;font-size:.68rem;display:grid;place-items:center;font-weight:700}
+.mini .cta{margin-top:10px;background:var(--dark);color:#fff;text-align:center;justify-content:center;border-radius:999px;padding:11px;font-weight:600}
+@media(max-width:900px){.recogida{grid-template-columns:1fr}}
+
+/* SOSTENIBILIDAD */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.phase{border-radius:var(--r);padding:36px 30px;background:#fff;border:1px solid #e1eee5;position:relative;overflow:hidden}
+.phase .big{position:absolute;right:16px;top:-10px;font-family:Fraunces,serif;font-size:7rem;color:var(--mint);font-weight:700;line-height:1}
+.phase h3{font-size:1.6rem;margin-bottom:14px;position:relative}
+.phase ul{list-style:none;position:relative}
+.phase li{padding:7px 0 7px 26px;position:relative;font-size:.94rem;color:var(--muted)}
+.phase li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;background:var(--leaf);border-radius:0 100% 0 100%}
+.certs{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px;justify-content:center}
+.cert{padding:12px 22px;border-radius:14px;background:var(--dark);color:#fff;font-weight:700;letter-spacing:.06em;font-size:.88rem}
+.cert span{display:block;font-weight:400;font-size:.7rem;color:#a9c8b8;letter-spacing:0}
+@media(max-width:900px){.phases{grid-template-columns:1fr}}
+
+/* COMPARATIVA */
+.compare{margin-top:50px;overflow-x:auto;border-radius:var(--r);border:1px solid #e1eee5;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:18px 20px;text-align:left;font-size:.92rem;border-bottom:1px solid #edf3ee}
+th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--mint2)}
+td:first-child{font-weight:700;color:var(--dark)}
+tr.us{background:linear-gradient(90deg,#e6f6ea,#f4fbf6)}
+tr.us td:first-child{color:var(--leaf)}
+.ok{color:var(--leaf);font-weight:700}.no{color:#c3cfc8}
+
+/* MVV */
+.mvv{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.mv{border-radius:var(--r);padding:40px 36px;background:linear-gradient(140deg,var(--dark),#14513c);color:#d6eadf}
+.mv h3{color:#fff;font-size:1.8rem;margin-bottom:12px}
+.values{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.value{padding:12px 20px;border-radius:999px;background:#fff;border:1px solid #d5e9dc;font-weight:600;font-size:.9rem;color:var(--dark);transition:.3s;cursor:default}
+.value:hover{background:var(--leaf);color:#fff;border-color:var(--leaf);transform:translateY(-3px)}
+@media(max-width:760px){.mvv{grid-template-columns:1fr}}
+
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.member{background:#fff;border-radius:var(--r);padding:30px 24px;text-align:center;border:1px solid #e1eee5;transition:.4s}
+.member:hover{transform:translateY(-6px);box-shadow:0 24px 50px -25px rgba(15,61,46,.35)}
+.avatar{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:1.7rem;color:#fff;background:linear-gradient(135deg,var(--leaf),var(--dark))}
+.member h3{font-family:Inter;font-size:1.02rem;font-weight:700}
+.member .role{color:var(--leaf);font-weight:600;font-size:.84rem;margin:4px 0 10px}
+.member p{font-size:.85rem;color:var(--muted)}
+@media(max-width:960px){.team{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.team{grid-template-columns:1fr}}
+
+/* RSC */
+.rsc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.rs{padding:28px;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.rs h3{font-family:Inter;font-size:1.05rem;font-weight:700;margin-bottom:8px;color:#fff}
+.rs p{font-size:.9rem;color:#a9c8b8}
+@media(max-width:900px){.rsc{grid-template-columns:1fr}}
+
+/* CTA + FOOTER */
+.final{text-align:center;background:var(--mint)}
+.final h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.final h2 em{color:var(--leaf)}
+footer{background:var(--dark2);color:#8fb3a2;padding:50px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hanger{stroke-dashoffset:0}.leafpath{transform:none}}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--leaf);z-index:60;width:0}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 100 100"><path d="M50 22a8 8 0 1 1 8 8c-4 0-8 3-8 7v3L20 62c-4 3-2 8 3 8h54c5 0 7-5 3-8L50 40" fill="none" stroke="#0f3d2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 72c-10-6-8-20 12-24 2 14-4 22-12 24z" fill="#6cb33f"/></svg>
+      STEPS
+    </a>
+    <div class="navlinks">
+      <a href="#que">Qué hacemos</a>
+      <a href="#recogida">Recogida</a>
+      <a href="#sostenible">Sostenibilidad</a>
+      <a href="#equipo">Equipo</a>
+    </div>
+    <a href="#recogida" class="btn btn-leaf" style="padding:10px 20px">Dale otra vida a tu ropa</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="leaves" id="leaves"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv">Moda sostenible · Tienda online</span>
+      <h1 class="rv d1">Un paso<br>más <em>cerca.</em></h1>
+      <p class="lead rv d2">Ropa que dura. Ropa que vuelve. Básicos de algodón orgánico, segunda mano revisada y recogida de tu ropa usada, todo en una tienda pensada para que cada compra sea un paso hacia un consumo responsable.</p>
+      <div class="hero-ctas rv d3">
+        <a href="#que" class="btn btn-leaf">Descubre Steps →</a>
+        <a href="#recogida" class="btn btn-ghost">Envía tu ropa usada</a>
+      </div>
+      <div class="badges rv d3">
+        <span class="badge">🌱 Algodón orgánico GOTS</span>
+        <span class="badge">♻️ Fibras recicladas GRS</span>
+        <span class="badge">📦 Embalaje FSC</span>
+      </div>
+    </div>
+    <div class="logo-stage">
+      <div class="ring"><span class="orbit-dot"></span></div>
+      <div class="ring r2"></div>
+      <div class="logo-card">
+        <svg viewBox="0 0 100 100">
+          <path class="hanger" d="M50 22a8 8 0 1 1 8 8c-4 0-8 3-8 7v3L20 62c-4 3-2 8 3 8h54c5 0 7-5 3-8L50 40" fill="none" stroke="#0f3d2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="leafpath"><path d="M50 74c-11-6-9-21 13-26 2 15-4 24-13 26z" fill="#6cb33f"/><path d="M50 74c4-7 8-14 13-26" stroke="#4e8f28" stroke-width="1.2" fill="none"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="marquee"><div>
+  Reparar <b>●</b> Reutilizar <b>●</b> Reciclar <b>●</b> Algodón orgánico <b>●</b> Segunda mano revisada <b>●</b> Proximidad <b>●</b> Transparencia <b>●</b>
+  Reparar <b>●</b> Reutilizar <b>●</b> Reciclar <b>●</b> Algodón orgánico <b>●</b> Segunda mano revisada <b>●</b> Proximidad <b>●</b> Transparencia <b>●</b>
+</div></div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <span class="eyebrow rv">El problema</span>
+    <h2 class="rv d1">La moda rápida nos está<br>saliendo muy cara.</h2>
+    <p class="lead rv d2">El textil es una de las industrias más contaminantes del mundo, y quien quiere comprar de forma responsable lo tiene difícil para encontrar prendas sostenibles de verdad, a buen precio y con información clara.</p>
+    <div class="stats">
+      <div class="stat rv"><div class="n"><span data-count="19">0</span><small> kg</small></div><p>de residuo textil genera cada persona al año en España.</p><span class="src">Moda re-, 2026</span></div>
+      <div class="stat rv d1"><div class="n"><span data-count="87">0</span><small>%</small></div><p>de ese textil acaba en el vertedero. Solo el 13 % se recoge por separado.</p><span class="src">Moda re-, 2026</span></div>
+      <div class="stat rv d2"><div class="n"><span data-count="6">0</span><small>/10</small></div><p>españoles ya han comprado ropa de segunda mano.</p><span class="src">EAE Business School, 2025</span></div>
+      <div class="stat rv d3"><div class="n"><span data-count="65.7" data-dec="1">0</span><small>%</small></div><p>de las personas de 16 a 74 años compró por internet en los últimos tres meses.</p><span class="src">INE, 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACEMOS -->
+<section class="dark" id="que">
+  <div class="wrap">
+    <span class="eyebrow rv">Qué hacemos</span>
+    <h2 class="rv d1">Una tienda, tres líneas<br>y un servicio circular.</h2>
+    <p class="lead rv d2">Ropa de calidad, con trazabilidad y materiales certificados, que se puede reparar, reutilizar o devolver al final de su vida útil.</p>
+    <div class="lines">
+      <div class="line rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z"/></svg></div><h3>Steps Básicos</h3><p>Camisetas, sudaderas y pantalones unisex de algodón orgánico y fibras recicladas. Atemporales y hechos para durar.</p></div>
+      <div class="line rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Steps Second Life</h3><p>Segunda mano revisada, limpia, fotografiada y con una descripción honesta de su estado. Sin sorpresas.</p></div>
+      <div class="line rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 13H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><h3>Complementos</h3><p>Tote bags, gorras y calcetines hechos con materiales reciclados a partir de residuos textiles.</p></div>
+      <div class="line rv d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div><h3>Recogida de ropa</h3><p>Envíanos lo que ya no usas y recibe un descuento. Lo reparamos, lo reutilizamos o lo donamos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="wrap">
+    <span class="eyebrow rv">La colección</span>
+    <h2 class="rv d1">Básicos pensados<br>para repararse.</h2>
+    <p class="lead rv d2">Prendas monomaterial siempre que sea posible, con costuras reforzadas y piezas fáciles de sustituir. Cada una lleva un QR con su ficha de trazabilidad: composición, origen, taller y cómo cuidarla.</p>
+    <div class="products">
+      <div class="prod rv"><div class="img"><span class="tag">GOTS</span>
+        <svg viewBox="0 0 100 100" fill="#fff" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M35 15 15 26l7 15 9-4v48h38V37l9 4 7-15-20-11c-2 6-7 9-15 9s-13-3-15-9z"/><path d="M31 80h38" stroke-dasharray="3 3"/></svg></div>
+        <div class="body"><h3>Camiseta básica</h3><p class="meta">Algodón orgánico certificado</p><p class="price">29 €</p></div></div>
+      <div class="prod rv d1"><div class="img"><span class="tag">GOTS</span>
+        <svg viewBox="0 0 100 100" fill="#d8f0e2" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M38 12 22 20 12 82h12l6-44v50h40V38l6 44h12L78 20 62 12c-2 6-6 8-12 8s-10-2-12-8z"/><path d="M38 60h24l3 14H35z"/><path d="M30 84h40" stroke-dasharray="2 2"/></svg></div>
+        <div class="body"><h3>Sudadera unisex</h3><p class="meta">Felpa de algodón orgánico y reciclado</p><p class="price">59 €</p></div></div>
+      <div class="prod rv d2"><div class="img"><span class="tag">GRS</span>
+        <svg viewBox="0 0 100 100" fill="#c9d2cd" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M30 10h40l6 78H58L50 38l-8 50H24z"/><path d="M30 18h40"/></svg></div>
+        <div class="body"><h3>Pantalón jogger</h3><p class="meta">Fibras recicladas certificadas</p><p class="price">55 €</p></div></div>
+      <div class="prod rv d3"><div class="img"><span class="tag">2ª MANO</span>
+        <svg viewBox="0 0 100 100" fill="#f6dbe2" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M35 15 15 26l7 15 9-4v48h38V37l9 4 7-15-20-11c-2 6-7 9-15 9s-13-3-15-9z"/></svg></div>
+        <div class="body"><h3>Second Life</h3><p class="meta">Revisada y lista para otra vida</p><p class="price">12 – 35 €</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGIDA -->
+<section id="recogida" style="background:var(--mint2)">
+  <div class="wrap recogida">
+    <div>
+      <span class="eyebrow rv">Servicio de recogida</span>
+      <h2 class="rv d1">Tu ropa vieja,<br>tu próximo descuento.</h2>
+      <p class="lead rv d2">Desde la web o la app generas una etiqueta prepagada, dejas el paquete en un punto de recogida y nosotros nos encargamos del resto.</p>
+      <div class="timeline" id="timeline">
+        <div class="fill"></div>
+        <div class="tstep rv"><div class="num">1</div><div><h3>Indica qué envías</h3><p>Dinos cuántas prendas quieres darnos desde la web o la app.</p></div></div>
+        <div class="tstep rv d1"><div class="num">2</div><div><h3>Genera la etiqueta</h3><p>Prepagada. También puedes traerla a nuestra nave con cita previa.</p></div></div>
+        <div class="tstep rv d2"><div class="num">3</div><div><h3>Déjala en un punto</h3><p>Más de 10.000 puntos Pickup y taquillas de SEUR en toda España.</p></div></div>
+        <div class="tstep rv d3"><div class="num">4</div><div><h3>Recibe tu descuento</h3><p>La revisamos y la reparamos, la revendemos o la donamos a entidades sociales.</p></div></div>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="phone"><div class="screen">
+        <div class="top"><b>Recogida de ropa usada</b><small>Dale una segunda vida y gana descuento</small></div>
+        <div class="pts"><small>Tus puntos Steps</small><div class="big"><span id="pts">0</span> <span>≈ 3,40 € de descuento</span></div></div>
+        <div class="mini">
+          <div><i>1</i>Indica cuántas prendas envías</div>
+          <div><i>2</i>Genera la etiqueta prepagada</div>
+          <div><i>3</i>Déjala en un punto de recogida</div>
+          <div><i>4</i>La revisamos y recibes tu vale</div>
+          <div class="cta">Generar etiqueta de envío</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOSTENIBILIDAD -->
+<section id="sostenible">
+  <div class="wrap">
+    <span class="eyebrow rv">Sostenible de verdad</span>
+    <h2 class="rv d1">Sin greenwashing.<br>Con datos.</h2>
+    <p class="lead rv d2">No decimos «ecológico» sin poder demostrarlo. La sostenibilidad se aplica en las tres fases de cada prenda, y cada año publicamos un informe de impacto con los kilos recogidos, reparados, vendidos y donados, incluidos nuestros errores.</p>
+    <div class="phases">
+      <div class="phase rv"><span class="big">01</span><h3>Diseño</h3><ul><li>Prendas atemporales y unisex</li><li>Monomaterial para facilitar el reciclaje</li><li>Costuras reforzadas y piezas sustituibles</li></ul></div>
+      <div class="phase rv d1"><span class="big">02</span><h3>Fabricación</h3><ul><li>Talleres de proximidad en España y Portugal</li><li>Series cortas y bajo demanda, sin excedentes</li><li>Tintes con certificación OEKO-TEX</li></ul></div>
+      <div class="phase rv d2"><span class="big">03</span><h3>Empaquetado</h3><ul><li>Cartón reciclado FSC y bolsas compostables</li><li>Cajas del tamaño justo, sin folletos</li><li>Embalaje reutilizable para devoluciones</li></ul></div>
+    </div>
+    <div class="certs rv">
+      <div class="cert">GOTS<span>Algodón orgánico</span></div>
+      <div class="cert">GRS<span>Fibras recicladas</span></div>
+      <div class="cert">OEKO-TEX<span>Tintes seguros</span></div>
+      <div class="cert">FSC<span>Embalaje</span></div>
+      <div class="cert">GREEN HOSTING<span>Web con energía renovable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">Por qué Steps</span>
+    <h2 class="rv d1">Lo que nadie junta,<br>nosotros sí.</h2>
+    <div class="compare rv d2">
+      <table>
+        <thead><tr><th></th><th>Producto propio sostenible</th><th>2ª mano revisada</th><th>Recogida con descuento</th><th>Trazabilidad + app</th><th>Camiseta</th></tr></thead>
+        <tbody>
+          <tr><td>Ecoalf</td><td class="ok">✓</td><td class="no">—</td><td class="no">—</td><td class="ok">✓</td><td>39,90 €</td></tr>
+          <tr><td>Thinking MU</td><td class="ok">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>44,90 €</td></tr>
+          <tr><td>Vinted</td><td class="no">—</td><td class="no">Sin control</td><td class="no">—</td><td class="no">—</td><td>Variable</td></tr>
+          <tr><td>Humana</td><td class="no">—</td><td class="ok">✓</td><td class="no">Contenedores</td><td class="no">—</td><td>Desde 2 €</td></tr>
+          <tr class="us"><td>Steps</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td><b>29 €</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rv" style="margin-top:14px;font-size:.8rem;color:#8aa196">Precios orientativos consultados en noviembre de 2026. Envío Steps: 3,99 €, gratis desde 60 €.</p>
+  </div>
+</section>
+
+<!-- MVV -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow rv">Cultura</span>
+    <h2 class="rv d1">Lo que nos mueve.</h2>
+    <div class="mvv">
+      <div class="mv rv"><h3>Misión</h3><p>Ofrecer moda de calidad, responsable y accesible a través de internet, que reduzca el impacto ambiental de la ropa con materiales sostenibles, reutilización de prendas e información transparente.</p></div>
+      <div class="mv rv d1"><h3>Visión</h3><p>Ser en cinco años una tienda online de referencia en moda sostenible en España, con app propia y un modelo de economía circular basado en reparar, reutilizar y reciclar.</p></div>
+    </div>
+    <div class="values rv d2">
+      <span class="value">🌍 Sostenibilidad</span><span class="value">🔍 Transparencia</span><span class="value">♻️ Economía circular</span><span class="value">🧵 Calidad y durabilidad</span><span class="value">💡 Innovación</span><span class="value">🤝 Compromiso social</span><span class="value">👥 Trabajo en equipo</span>
+    </div>
+  </div>
+</section>
+
+<!-- RSC -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow rv">Responsabilidad social</span>
+    <h2 class="rv d1">Más allá de vender ropa.</h2>
+    <div class="rsc">
+      <div class="rs rv"><h3>🤲 Colaboración con Moda re-</h3><p>Donamos prendas y un porcentaje de ciertas colecciones a la cooperativa impulsada por Cáritas, que da trabajo a personas en riesgo de exclusión.</p></div>
+      <div class="rs rv d1"><h3>💻 Tecnología con propósito</h3><p>Ayuda gratuita al instituto y a asociaciones pequeñas para crear su web o su tienda online.</p></div>
+      <div class="rs rv d2"><h3>🌱 Huella propia reducida</h3><p>Energía renovable en la nave, envíos agrupados con emisiones compensadas y embalajes reciclables.</p></div>
+      <div class="rs rv"><h3>🙋 Voluntariado</h3><p>Cada socio dedica horas al año a actividades solidarias o ambientales.</p></div>
+      <div class="rs rv d1"><h3>⚖️ Trabajo justo</h3><p>Condiciones laborales justas, política de igualdad y buenas prácticas exigidas a proveedores.</p></div>
+      <div class="rs rv d2"><h3>📊 Informe de impacto</h3><p>Cada año publicamos los kilos recogidos, reparados, vendidos y donados, y los objetivos pendientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="wrap">
+    <span class="eyebrow rv">El equipo</span>
+    <h2 class="rv d1">Cuatro socios,<br>una misma idea.</h2>
+    <p class="lead rv d2">Estudiantes de Desarrollo de Aplicaciones Multiplataforma del IES Infanta Elena. Sabemos programar, así que la web, la tienda, la app y las herramientas internas las construimos nosotros.</p>
+    <div class="team">
+      <div class="member rv"><div class="avatar">MJ</div><h3>Mario Jiménez Ruiz</h3><p class="role">Dirección y finanzas</p><p>Coordinación del equipo, gestión financiera y desarrollo del backend.</p></div>
+      <div class="member rv d1"><div class="avatar">MS</div><h3>María José Sánchez León</h3><p class="role">Marketing y diseño web</p><p>Comunicación digital, redes sociales, interfaz y experiencia de usuario.</p></div>
+      <div class="member rv d2"><div class="avatar">IM</div><h3>Iñaki Marín Barrios</h3><p class="role">Compras y sostenibilidad</p><p>Proveedores, certificaciones, selección de segunda mano e inventario.</p></div>
+      <div class="member rv d3"><div class="avatar">YS</div><h3>Yeray Sánchez Roldán</h3><p class="role">Logística y app móvil</p><p>Envíos, atención al cliente, servicio de recogida y desarrollo de la app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow rv" style="justify-content:center">Steps</span>
+    <h2 class="rv d1">Cada compra,<br>un paso más <em>cerca.</em></h2>
+    <p class="lead rv d2" style="margin:0 auto 34px">Gracias por escanear el QR y conocer nuestro proyecto.</p>
+    <a href="#top" class="btn btn-leaf rv d3">Volver arriba ↑</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 100 100" style="width:30px;height:30px"><path d="M50 22a8 8 0 1 1 8 8c-4 0-8 3-8 7v3L20 62c-4 3-2 8 3 8h54c5 0 7-5 3-8L50 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 72c-10-6-8-20 12-24 2 14-4 22-12 24z" fill="#6cb33f"/></svg>STEPS</span>
+    <span>Plan de empresa · IPE II · DAM · IES Infanta Elena · Curso 2026-2027</span>
+    <span>🌿 Web ligera: sin imágenes pesadas, menos CO₂</span>
+  </div>
+</footer>
+
+<script>
+// nav + progress
+const nav=document.getElementById('nav'),prog=document.getElementById('progress');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>30);
+  const h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+// falling leaves
+const lv=document.getElementById('leaves');
+for(let i=0;i<14;i++){const s=document.createElement('span');
+  s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*15)+'s';const k=.5+Math.random()*.9;
+  s.style.width=s.style.height=(14*k)+'px';s.style.opacity=.25+Math.random()*.4;
+  if(Math.random()>.5)s.style.background='#0f3d2e';lv.appendChild(s);}
+
+// counters
+function count(el){const t=parseFloat(el.dataset.count),d=+el.dataset.dec||0,st=performance.now();
+  (function f(n){const p=Math.min((n-st)/1600,1),e=1-Math.pow(1-p,3);
+    el.textContent=(t*e).toFixed(d).replace('.',',');if(p<1)requestAnimationFrame(f);})(st);}
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);
+  if(e.target.id==='timeline'){}
+  io.unobserve(e.target);}),{threshold:.15});
+document.querySelectorAll('.rv,.stat,#timeline').forEach(el=>io.observe(el));
+
+// phone points
+const pts=document.getElementById('pts');let done=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;let v=0;
+  const t=setInterval(()=>{v+=10;pts.textContent=v;if(v>=340)clearInterval(t);},25);}},{threshold:.5}).observe(pts);
+</script>
+</body>
+</html>
