@@ -118,9 +118,9 @@ nav.scrolled{background:rgba(247,245,239,.82);backdrop-filter:blur(14px);box-sha
 .prod{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #e1eee5;transition:.4s}
 .prod:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 30px 60px -30px rgba(15,61,46,.4)}
 .prod .img{background:var(--mint2);aspect-ratio:1;display:grid;place-items:center;position:relative}
-.prod .img svg{width:62%;transition:.5s}
-.prod:hover .img svg{transform:scale(1.07) translateY(-4px)}
-.tag{position:absolute;top:14px;left:14px;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1.5px solid var(--leaf);color:var(--leaf);background:#fff}
+.prod .img{overflow:hidden}.prod .img img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}
+.prod:hover .img img{transform:scale(1.08)}
+.tag{z-index:1;position:absolute;top:14px;left:14px;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1.5px solid var(--leaf);color:var(--leaf);background:#fff}
 .prod .body{padding:20px 22px 24px}
 .prod h3{font-family:Inter;font-size:1.02rem;font-weight:700}
 .prod .meta{font-size:.85rem;color:var(--muted)}
@@ -312,17 +312,13 @@ footer .brand{color:#fff}
     <h2 class="rv d1">Básicos pensados<br>para repararse.</h2>
     <p class="lead rv d2">Prendas monomaterial siempre que sea posible, con costuras reforzadas y piezas fáciles de sustituir. Cada una lleva un QR con su ficha de trazabilidad: composición, origen, taller y cómo cuidarla.</p>
     <div class="products">
-      <div class="prod rv"><div class="img"><span class="tag">GOTS</span>
-        <svg viewBox="0 0 100 100" fill="#fff" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M35 15 15 26l7 15 9-4v48h38V37l9 4 7-15-20-11c-2 6-7 9-15 9s-13-3-15-9z"/><path d="M31 80h38" stroke-dasharray="3 3"/></svg></div>
+      <div class="prod rv"><div class="img"><span class="tag">GOTS</span><img src="img/camiseta.webp" alt="Camiseta básica de algodón orgánico blanca" loading="lazy" width="600" height="600"></div>
         <div class="body"><h3>Camiseta básica</h3><p class="meta">Algodón orgánico certificado</p><p class="price">29 €</p></div></div>
-      <div class="prod rv d1"><div class="img"><span class="tag">GOTS</span>
-        <svg viewBox="0 0 100 100" fill="#d8f0e2" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M38 12 22 20 12 82h12l6-44v50h40V38l6 44h12L78 20 62 12c-2 6-6 8-12 8s-10-2-12-8z"/><path d="M38 60h24l3 14H35z"/><path d="M30 84h40" stroke-dasharray="2 2"/></svg></div>
+      <div class="prod rv d1"><div class="img"><span class="tag">GOTS</span><img src="img/sudadera.webp" alt="Sudadera unisex verde salvia con bolsillo canguro" loading="lazy" width="600" height="600"></div>
         <div class="body"><h3>Sudadera unisex</h3><p class="meta">Felpa de algodón orgánico y reciclado</p><p class="price">59 €</p></div></div>
-      <div class="prod rv d2"><div class="img"><span class="tag">GRS</span>
-        <svg viewBox="0 0 100 100" fill="#c9d2cd" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M30 10h40l6 78H58L50 38l-8 50H24z"/><path d="M30 18h40"/></svg></div>
+      <div class="prod rv d2"><div class="img"><span class="tag">GRS</span><img src="img/jogger.webp" alt="Pantalón jogger gris de fibras recicladas" loading="lazy" width="600" height="600"></div>
         <div class="body"><h3>Pantalón jogger</h3><p class="meta">Fibras recicladas certificadas</p><p class="price">55 €</p></div></div>
-      <div class="prod rv d3"><div class="img"><span class="tag">2ª MANO</span>
-        <svg viewBox="0 0 100 100" fill="#f6dbe2" stroke="#0f3d2e" stroke-width="2" stroke-linejoin="round"><path d="M35 15 15 26l7 15 9-4v48h38V37l9 4 7-15-20-11c-2 6-7 9-15 9s-13-3-15-9z"/></svg></div>
+      <div class="prod rv d3"><div class="img"><span class="tag">2ª MANO</span><img src="img/second-life.webp" alt="Camiseta rosa de segunda mano con etiqueta de cartón" loading="lazy" width="600" height="600"></div>
         <div class="body"><h3>Second Life</h3><p class="meta">Revisada y lista para otra vida</p><p class="price">12 – 35 €</p></div></div>
     </div>
   </div>
